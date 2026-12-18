@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aneesh Garg</title>
+<meta name="claude:search" content="An interactive personal portfolio for an IT project manager in a dark black and blue theme. Visitors step through a delivery pipeline, pick a skill to see the projects that prove it, open project details, and switch between career roles. Also known as a resume website or professional profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05070d;--s1:#0a0f1c;--s2:#0f1628;--line:#1b2540;--line2:#2a3963;
+--ink:#eef1fa;--mute:#98a2bf;--dim:#6b7595;--blue:#3d63f0;--sky:#7f9bff;--acc:#ff6a4a;--ok:#3ddc97}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:12px}
+h3{font-size:19px;line-height:1.25}
+p{margin:0 0 12px}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch;font-size:17px;margin-bottom:32px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--sky);margin-bottom:14px}
+.kick::before{content:"";width:18px;height:2px;background:var(--sky)}
+
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--acc));z-index:20}
+nav{position:sticky;top:0;z-index:10;padding:12px max(5vw,16px);background:rgba(5,7,13,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px}
+.logo{flex:none;display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px "Space Grotesk"}
+.logo i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:14px;background:linear-gradient(135deg,var(--blue),#1a2a6e);box-shadow:0 0 0 1px var(--line2)}
+.links{flex:1;display:flex;justify-content:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:14.5px;color:var(--mute);padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
+.links a:hover{color:var(--ink)}
+.links a.on{color:var(--ink);background:var(--s2)}
+.navcta{flex:none;text-decoration:none;font-size:14.5px;font-weight:600;padding:9px 16px;border-radius:9px;background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.navcta{display:none}.links{justify-content:flex-start}}
+
+.hero{position:relative;overflow:hidden;padding-top:clamp(40px,6vw,88px)}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,rgba(61,99,240,.35),transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 65%);pointer-events:none}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--mute);border:1px solid var(--line2);background:rgba(15,22,40,.7);padding:6px 14px 6px 10px;border-radius:30px;margin-bottom:22px}
+.status b{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(61,220,151,.18)}
+.hero h1{font-size:clamp(44px,6.4vw,76px);margin-bottom:18px}
+.hero h1 span{display:block;font-size:.5em;font-weight:500;color:var(--mute);margin-top:12px;letter-spacing:0}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--sky),#c3d0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:17.5px;color:#c4cbe0;max-width:54ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:11px;font-weight:600;font-size:15.5px;text-decoration:none;border:1px solid var(--line2);background:var(--s2);cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--sky)}
+.btn.pri{background:var(--blue);border-color:var(--blue);box-shadow:0 10px 30px -10px rgba(61,99,240,.8)}
+.btn.pri:hover{background:#4a6ff7}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:30px;font-size:14px;color:var(--dim)}
+.trust span::before{content:"✓ ";color:var(--ok)}
+
+.console{background:linear-gradient(170deg,rgba(20,30,62,.95),rgba(9,13,26,.95));border:1px solid var(--line2);border-radius:18px;padding:clamp(18px,2.4vw,26px);box-shadow:0 40px 80px -30px #000,0 0 0 1px rgba(127,155,255,.06) inset}
+.chead{display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:13px;color:var(--dim)}
+.chead i{flex:none;width:10px;height:10px;border-radius:50%;background:#2a3456}
+.chead strong{margin-left:8px;color:var(--ink);font:600 14px "Space Grotesk"}
+.chead .auto{margin-left:auto;background:none;border:1px solid var(--line2);border-radius:20px;padding:4px 12px;font-size:12.5px;color:var(--mute);cursor:pointer;min-height:32px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;position:relative;margin-bottom:18px}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:22px;height:2px;background:var(--line2)}
+.steps .fill{position:absolute;left:8%;top:22px;height:2px;background:linear-gradient(90deg,var(--blue),var(--acc));transition:width .5s ease;width:0}
+.step{position:relative;background:none;border:0;padding:0;cursor:pointer;text-align:center;min-height:44px}
+.step .n{width:46px;height:46px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font:700 14px "Space Grotesk";background:#0d1430;border:1px solid var(--line2);color:var(--mute);transition:all .3s}
+.step small{display:block;font-size:12.5px;color:var(--dim);transition:color .3s}
+.step.done .n{background:#16245a;border-color:var(--blue);color:#fff}
+.step.on .n{background:var(--blue);border-color:var(--sky);color:#fff;box-shadow:0 0 0 6px rgba(61,99,240,.2),0 0 24px rgba(61,99,240,.6)}
+.step.on small{color:var(--ink);font-weight:600}
+.step:last-child.on .n{background:var(--acc);border-color:#ffb3a1;box-shadow:0 0 0 6px rgba(255,106,74,.2),0 0 24px rgba(255,106,74,.5)}
+.detail{background:rgba(5,7,13,.55);border:1px solid var(--line);border-radius:12px;padding:18px;min-height:200px}
+.detail h3{font-size:20px;margin-bottom:6px}
+.detail p{color:var(--mute);font-size:15px;margin-bottom:12px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;font-size:13.5px}
+.dgrid b{display:block;font-size:12.5px;color:var(--dim);font-weight:500;margin-bottom:6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{padding:3px 10px;border-radius:20px;background:#131c38;border:1px solid var(--line2);font-size:13px}
+.pills.o span{background:rgba(255,106,74,.1);border-color:rgba(255,106,74,.35);color:#ffc2b3}
+
+.stats{border-block:1px solid var(--line);background:var(--s1);padding-inline:max(5vw,16px)}
+.srow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.srow div{padding:30px clamp(14px,2vw,28px);border-right:1px solid var(--line)}
+.srow div:last-child{border-right:0}
+.srow strong{display:block;font:700 clamp(38px,5vw,60px)/1 "Space Grotesk";background:linear-gradient(180deg,#fff,#8fa6ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.srow span{font-size:14.5px;color:var(--mute)}
+
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.tile{position:relative;overflow:hidden;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:26px;transition:border-color .25s,transform .25s}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--x,50%) var(--y,0%),rgba(61,99,240,.18),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tile:hover{border-color:var(--line2);transform:translateY(-3px)}
+.tile:hover::before{opacity:1}
+.tile>*{position:relative}
+.tile .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:#131c38;border:1px solid var(--line2);margin-bottom:18px}
+.tile .ic svg{width:22px;height:22px;stroke:var(--sky);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile h3{margin-bottom:8px}
+.tile p{color:var(--mute);margin:0;font-size:15.5px}
+.tile em{font-style:normal;color:var(--ink);font-weight:600}
+.w3{grid-column:span 3}.w2{grid-column:span 2}.w4{grid-column:span 4}.w6{grid-column:span 6}
+.big .row{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.big strong{font:700 clamp(64px,8vw,104px)/.9 "Space Grotesk";color:var(--sky)}
+
+.explore{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills button{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:var(--bg);cursor:pointer;font-size:15px;display:inline-flex;align-items:center;gap:10px;transition:all .2s}
+.skills button b{font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;background:#131c38;color:var(--mute)}
+.skills button:hover{border-color:var(--sky)}
+.skills button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.skills button[aria-pressed=true] b{background:rgba(255,255,255,.2);color:#fff}
+.proof{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.proof h3{margin-bottom:4px}
+.proof>p{color:var(--mute);font-size:15px}
+.plist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.plist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:12px;background:var(--s2);border:1px solid var(--line);animation:in .35s ease both}
+.plist li span{font-size:12px;padding:2px 8px;border-radius:8px;background:#16245a;color:var(--sky);white-space:nowrap;margin-top:2px}
+.plist li div{font-size:15px}
+.plist li small{display:block;color:var(--dim);font-size:13px}
+@keyframes in{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.bar2{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:9px;background:none;color:var(--mute);cursor:pointer;font-size:14.5px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--s2);color:var(--ink);box-shadow:0 0 0 1px var(--line2)}
+.search{position:relative;flex:0 1 280px}
+.search input{width:100%;min-height:46px;padding:0 14px 0 40px;border-radius:12px;border:1px solid var(--line2);background:var(--s1);color:var(--ink);font-size:16px}
+.search input:focus{outline:2px solid var(--sky);outline-offset:1px}
+.search svg{position:absolute;left:13px;top:14px;width:18px;height:18px;stroke:var(--dim);fill:none;stroke-width:2}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{position:relative;overflow:hidden;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:border-color .25s,transform .25s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--x,50%) var(--y,0%),rgba(61,99,240,.16),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card[hidden]{display:none}
+.ctop{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tag{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:20px;background:#131c38;border:1px solid var(--line2);color:var(--sky)}
+.tag.ai{color:#ffc2b3;background:rgba(255,106,74,.1);border-color:rgba(255,106,74,.35);margin-right:auto}
+.arrow{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);color:var(--mute);transition:all .25s;flex:none}
+.card:hover .arrow{background:var(--blue);border-color:var(--blue);color:#fff;transform:rotate(-45deg)}
+.card p{color:var(--mute);margin:0;font-size:15px}
+.card .who{margin-top:auto;font-size:13px;color:var(--dim);padding-top:12px;border-top:1px solid var(--line)}
+.empty{color:var(--mute);padding:30px;text-align:center;border:1px dashed var(--line2);border-radius:18px}
+.nda{font-size:13.5px;color:var(--dim);margin-top:18px}
+
+dialog{width:min(640px,calc(100% - 32px));max-height:calc(100% - 48px);padding:0;border:1px solid var(--line2);border-radius:20px;background:var(--s1);color:var(--ink);box-shadow:0 40px 100px -20px #000}
+dialog::backdrop{background:rgba(2,3,8,.72);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.dl{padding:clamp(22px,4vw,34px)}
+.dl h3{font-size:clamp(24px,3vw,30px);margin:12px 50px 6px 0}
+.dl .who{color:var(--dim);font-size:14px;margin-bottom:16px}
+.dl p{color:#c4cbe0}
+.dl ul{padding-left:20px;color:#c4cbe0;margin:0 0 18px}
+.dl li{margin-bottom:6px}
+.dl ul.mine{list-style:none;padding:0}.dl ul.mine li{padding-left:22px;position:relative}.dl ul.mine li::before{content:"→";position:absolute;left:0;color:var(--sky)}
+.dl h4{margin:0 0 8px;font-size:13px;color:var(--dim);font-weight:500}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--s2);cursor:pointer;font-size:20px;z-index:1}
+
+.career{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}
+.roles{display:grid;gap:8px}
+.roles button{text-align:left;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;transition:all .2s;min-height:44px}
+.roles button b{display:block;font:600 17px "Space Grotesk";margin-bottom:2px}
+.roles button span{font-size:14px;color:var(--mute)}
+.roles button[aria-selected=true]{border-color:var(--blue);background:linear-gradient(135deg,#132151,var(--bg));box-shadow:inset 3px 0 0 var(--blue)}
+.rpanel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px)}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-bottom:16px}
+.rhead h3{font-size:24px}
+.rhead small{color:var(--mute);font-size:14px}
+.tline{position:relative;height:8px;border-radius:4px;background:var(--s2);margin:6px 0}
+.tline i{position:absolute;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--sky))}
+.tline i.now{background:linear-gradient(90deg,var(--blue),var(--acc))}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);margin-bottom:20px}
+.rpanel ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rpanel li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:#c4cbe0;font-size:15.5px}
+.rpanel li::before{content:"→";color:var(--sky)}
+.rproj{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.rproj h4{margin:0 0 10px;font-size:13px;color:var(--dim);font-weight:500}
+
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.kit .tile{padding:22px}
+.kit h3{font-size:17px;margin-bottom:14px}
+.marquee{margin-top:36px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mtrack{display:flex;gap:12px;width:max-content;animation:slide 40s linear infinite}
+.marquee:hover .mtrack{animation-play-state:paused}
+.mtrack span{flex:none;padding:10px 18px;border-radius:12px;border:1px solid var(--line2);background:var(--s1);font:500 15px "Space Grotesk";color:#c4cbe0}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mtrack{width:auto;flex-wrap:wrap}.mtrack span[aria-hidden]{display:none}}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:48px}
+.edu div{padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--s1)}
+.edu small{display:block;color:var(--sky);font-size:12.5px;margin-bottom:6px}
+.edu p{color:var(--mute);margin:4px 0 0;font-size:14.5px}
+
+.contact{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.contact::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:900px;height:500px;max-width:120vw;background:radial-gradient(ellipse,rgba(61,99,240,.28),transparent 65%);pointer-events:none}
+.cbox{position:relative;text-align:center;max-width:820px;margin:0 auto}
+.cbox h2{font-size:clamp(34px,5vw,60px)}
+.cbox p{color:var(--mute);font-size:17px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px;text-align:left}
+.cc{background:var(--s1);border:1px solid var(--line2);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.cc small{color:var(--dim);font-size:12.5px}
+.cc b{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.cc .row{display:flex;gap:8px;margin-top:auto}
+.cc .row a,.cc .row button{flex:1;min-height:44px;border-radius:9px;border:1px solid var(--line2);background:var(--s2);font-size:13.5px;font-weight:600;cursor:pointer;display:grid;place-items:center;text-decoration:none}
+.cc .row a:hover,.cc .row button:hover{border-color:var(--sky)}
+footer{padding:26px max(5vw,16px);border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;font-size:14.5px;transition:transform .3s,opacity .3s;z-index:30;opacity:0;pointer-events:none}
+#toast.show{transform:translate(-50%,0);opacity:1}
+
+@media(max-width:960px){.hgrid,.explore,.career{grid-template-columns:minmax(0,1fr)}.w3,.w2,.w4{grid-column:span 6}.roles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.srow{grid-template-columns:repeat(2,minmax(0,1fr))}.srow div:nth-child(2){border-right:0}.srow div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.steps::before,.steps .fill{display:none}.dgrid{grid-template-columns:minmax(0,1fr)}
+.roles{grid-template-columns:minmax(0,1fr)}.cards3{grid-template-columns:minmax(0,1fr)}.search{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a class="logo" href="#top"><i>AG</i>Aneesh Garg</a>
+  <div class="links" id="links">
+    <a href="#how">Process</a><a href="#why">Why me</a><a href="#proof">Skills</a><a href="#projects">Projects</a><a href="#career">Career</a><a href="#toolkit">Toolkit</a>
+  </div>
+  <a class="navcta" href="#contact">Hire me</a>
+</div></nav>
+
+<header class="band hero" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <div class="status"><b></b>Available to join immediately</div>
+      <h1>I turn client ideas into <em>shipped software.</em><span>Aneesh Garg · Project Manager · Business Analyst</span></h1>
+      <p>Three years delivering 12+ complex, data-driven web, mobile and AI products for healthcare, non-profit, social-impact investment, EdTech and HR-tech clients. I take each one from requirement discovery and BRDs through Agile sprints, UAT and VAPT security testing to go-live, and at LitmusInk I ran 10+ of them at the same time. I'm available to join immediately.</p>
+      <div class="cta">
+        <a class="btn pri" href="#projects">View my work →</a>
+        <a class="btn" href="#contact">Hire me</a>
+      </div>
+      <div class="trust"><span>Agile / Scrum</span><span>Client-facing</span><span>DPDP &amp; VAPT</span><span>AI / LLM products</span><span>React · Node · Django · SQL</span></div>
+    </div>
+
+    <section class="console" id="how" aria-label="Interactive delivery pipeline">
+      <div class="chead"><i></i><i></i><i></i><strong>How every project ships</strong><button class="auto" id="auto" type="button">Pause</button></div>
+      <div class="steps" id="steps" role="tablist" aria-label="Delivery stages"><span class="fill" id="fill"></span></div>
+      <div class="detail" id="detail" role="tabpanel" aria-live="polite"></div>
+    </section>
+  </div>
+</header>
+
+<section class="stats" aria-label="Key figures">
+  <div class="wrap srow">
+    <div><strong>3 yrs</strong><span>in software delivery</span></div>
+    <div><strong>10+</strong><span>client projects run at the same time</span></div>
+    <div><strong>12+</strong><span>products delivered</span></div>
+    <div><strong>6</strong><span>industry domains served</span></div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <div class="kick">Why work with me</div>
+    <h2>One person who speaks client, developer and auditor.</h2>
+    <p class="lede">I sit with the client on Monday, the developers on Tuesday and the security auditors on Wednesday, and each of them gets what they need from me.</p>
+    <div class="bento" id="bento"></div>
+  </div>
+</section>
+
+<section class="band" id="proof" style="background:var(--s1);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="kick">Skills, with evidence</div>
+    <h2>Pick a skill. See where I've used it.</h2>
+    <p class="lede">Every skill below is linked to the real projects where I applied it.</p>
+    <div class="explore">
+      <div class="skills" id="skills" role="group" aria-label="Skills"></div>
+      <div class="proof" id="proofbox" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="kick">Selected work</div>
+    <h2>Products I've delivered</h2>
+    <p class="lede">Eleven of the 12+ products I've delivered. Click any card for who uses it, what shipped and what I did.</p>
+    <div class="bar2">
+      <div class="seg" id="seg" role="group" aria-label="Filter by domain"></div>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search projects" aria-label="Search projects"></label>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+    <div class="empty" id="empty" hidden>No projects match. Try another word or domain.</div>
+    <p class="nda">Client names withheld under NDA.</p>
+  </div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dt"><button class="x" id="dx" type="button" aria-label="Close">×</button><div class="dl" id="dbody"></div></dialog>
+
+<section class="band" id="career" style="background:var(--s1);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="kick">Career</div>
+    <h2>Three years, three steps up.</h2>
+    <p class="lede">Engineering trainee, then business analyst, then project manager. Each role added a layer: how software is built, then how requirements are written, then owning delivery end to end.</p>
+    <div class="career">
+      <div class="roles" id="roles" role="tablist" aria-label="Roles"></div>
+      <div class="rpanel" id="rpanel" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="toolkit">
+  <div class="wrap">
+    <div class="kick">Toolkit</div>
+    <h2>Competencies, domains and tools</h2>
+    <p class="lede">The day-to-day craft behind the delivery record.</p>
+    <div class="kit" id="kit"></div>
+    <div class="marquee" aria-label="Tools and technologies"><div class="mtrack" id="mtrack"></div></div>
+    <div class="edu">
+      <div><small>Degree · 2020–2024</small><h3>Bachelor of Engineering</h3><p>Chitkara University, Rajpura</p></div>
+      <div><small>Certification</small><h3>Advanced Web Development</h3><p>Coding Ninjas</p></div>
+      <div><small>Certification</small><h3>Python &amp; Django Full Stack</h3><p>Udemy</p></div>
+      <div><small>Certification</small><h3>Data Structures &amp; Algorithms</h3><p>Coding Ninjas</p></div>
+      <div><small>Certification</small><h3>Cyber Security</h3><p>Cyber Shiksha</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="cbox">
+    <div class="kick">Contact</div>
+    <div class="status" style="margin-bottom:18px"><b></b>Immediate joiner · no notice period</div>
+    <h2>Have a project that needs to land?</h2>
+    <p>I've moved on from LitmusInk and can start right away. I'm looking for project manager, project coordinator and business analyst roles, especially on complex multi-stakeholder builds and AI or compliance-heavy products.</p>
+    <div class="cards3">
+      <div class="cc"><small>Email</small><b>aneesh.garg2001@gmail.com</b><div class="row"><button type="button" data-copy="aneesh.garg2001@gmail.com">Copy</button><a href="mailto:aneesh.garg2001@gmail.com">Write</a></div></div>
+      <div class="cc"><small>Phone</small><b>+91 96460 61677</b><div class="row"><button type="button" data-copy="+91 96460 61677">Copy</button><a href="tel:+919646061677">Call</a></div></div>
+      <div class="cc"><small>LinkedIn</small><b>in/aneesh-garg-087583211</b><div class="row"><a href="https://linkedin.com/in/aneesh-garg-087583211" target="_blank" rel="noopener">Open profile ↗</a></div></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Aneesh Garg · Project Manager · India · Available immediately</span><a href="#top">Back to top ↑</a></div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const stages=[
+ ["Discovery","Understand the real problem","I run requirement-elicitation workshops with client stakeholders, map their current processes and spot the gaps before anyone writes a line of code.",["Requirement workshops","Process maps","Gap analysis"],["Miro","Figma"]],
+ ["Define","Write what the team can build","I turn needs into BRDs, FRDs and PRDs, user stories with acceptance criteria, workflow designs, wireframes and role and permission matrices.",["BRD / FRD / PRD","User stories","RBAC matrix"],["Word","Balsamiq"]],
+ ["Build","Run the sprints","Scrum in Jira: sprint planning, daily stand-ups, backlog grooming and reviews. I track scope, timeline, budget and resources, run the RAID log, and hold scope steady with a change-request process.",["Sprint plans","RAID log","Status reports"],["Jira","Trello"]],
+ ["UAT","Prove it works for real users","I coordinate user acceptance testing with client users and track every reported defect to closure, backed by my own functional and API testing.",["Test cycles","Defect log","UAT sign-off"],["Postman","Sheets"]],
+ ["Secure","Make it safe and compliant","DPDP Act 2023 data masking, role-based access and audit trails, plus third-party VAPT audits with remediation tracked to sign-off.",["VAPT report","Masking rules","Audit trails"],["VAPT","DPDP"]],
+ ["Go-live","Ship and support","I manage the release, go-live and post-launch support, then close the project with the client.",["Release plan","Go-live","Closure"],["Jira","Excel"]]
+];
+let cur=0,timer=null,auto=!reduce;
+$('steps').insertAdjacentHTML('beforeend',stages.map((s,i)=>`<button class="step" role="tab" id="st${i}" type="button" data-i="${i}"><span class="n">${i===5?'✓':i+1}</span><small>${s[0]}</small></button>`).join(''));
+function show(i){
+  cur=i;const s=stages[i];
+  document.querySelectorAll('.step').forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);b.setAttribute('aria-selected',k===i)});
+  $('fill').style.width=(i/5*84)+'%';
+  $('detail').innerHTML=`<h3>${s[1]}</h3><p>${s[2]}</p><div class="dgrid"><div><b>What I produce</b><div class="pills o">${s[3].map(x=>`<span>${x}</span>`).join('')}</div></div><div><b>Tools</b><div class="pills">${s[4].map(x=>`<span>${x}</span>`).join('')}</div></div></div>`;
+}
+function play(){clearInterval(timer);if(auto)timer=setInterval(()=>show((cur+1)%6),4200);$('auto').textContent=auto?'Pause':'Play'}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('.step');if(!b)return;auto=false;play();show(+b.dataset.i)});
+$('auto').addEventListener('click',()=>{auto=!auto;play()});
+show(0);play();
+
+const ic={
+ layers:'<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+ doc:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+ shield:'<path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+ code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+ spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'
+};
+const why=[
+ ["w4 big","layers",'<div class="row"><div><h3>Many projects, one steady hand</h3><p>Scrum in Jira, RAID logs across the whole portfolio, and blockers <em>escalated before they move a date</em>.</p></div><strong>10+</strong></div>'],
+ ["w2","doc",'<h3>Specs developers trust</h3><p>15 months as a BA writing <em>BRDs, FRDs and user stories</em> with acceptance criteria.</p>'],
+ ["w2","chat",'<h3>The bridge between everyone</h3><p>Clients, developers, QA, design and <em>third-party vendors</em>: I report to client leadership and keep scope honest through change requests.</p>'],
+ ["w2","shield",'<h3>Security built in</h3><p>DPDP Act 2023 masking, RBAC and audit trails; <em>third-party VAPT</em> audits tracked to sign-off.</p>'],
+ ["w2","code",'<h3>Technical enough to push back</h3><p>An engineering background in <em>React, Node.js, Django and SQL</em>, plus hands-on Postman API testing.</p>'],
+ ["w6","spark",'<h3>AI features, shipped</h3><p>WhatsApp and web chatbots, AI consultation transcripts, AI video interviews, AI document generation and <em>AI image-based medical screening</em>. I also use LLM tools and prompt engineering to speed up my own BRDs, PRDs, status reports and risk registers.</p>']
+];
+$('bento').innerHTML=why.map(([c,i,h])=>`<div class="tile ${c}"><div class="ic"><svg viewBox="0 0 24 24">${ic[i]}</svg></div>${h}</div>`).join('');
+
+const P=[
+ {d:"Healthcare",ai:1,t:"Healthcare outreach & telehealth platform (HIV care)",o:"pm",s:["scrum","client","ai","privacy","uat","rbac"],
+  p:"A multi-role, data-driven platform that connects people seeking HIV care with outreach representatives and doctors, from booking a test to a video consultation.",
+  u:["Patients","Outreach representatives","Doctors","Admins"],
+  h:["HIV test booking for patients","Patient-to-representative chat","Audio and video doctor consultations","AI consultation transcripts and analysis","AI chatbot on web and WhatsApp for FAQs and appointment booking","AI data analysis and admin dashboards for reporting","DPDP Act-compliant handling of sensitive health data"],
+  r:["Owned delivery from discovery through UAT, deployment and post-launch support","Ran the Scrum sprints in Jira and reported progress to client leadership","Led the privacy workstream: data masking, role-based access and audit trails"],
+  k:["4 user roles","Web + WhatsApp AI","DPDP"]},
+ {d:"Healthcare",t:"Patient engagement MIS with medication inventory",o:"pm",s:["scrum","client","uat"],
+  p:"A companion MIS for the same healthcare client, built to convert prospects into clients and make sure patients never run out of medication.",
+  u:["Client's outreach and operations teams"],
+  h:["Patient records","Document repository for payment receipts and lab reports","Medication inventory and dispatch","Payment tracking","Refill-due tracking that triggers outreach before a patient's medication runs out"],
+  r:["Owned delivery alongside the telehealth platform for the same client","Managed scope, milestones and change requests through to go-live"],
+  k:["Inventory","Refill alerts","MIS"]},
+ {d:"Non-profit",t:"Program, grants & budget MIS (14+ modules)",o:"pm",s:["scrum","client","req","rbac","privacy","uat"],
+  p:"An enterprise MIS for a government-affiliated child-welfare non-profit, covering everything from annual plans and grants to child records and leadership dashboards.",
+  u:["9 user groups","Field officers","Finance","Leadership"],
+  h:["Annual planning and budgeting","Grants management","Child beneficiary records","Government-scheme enrolment tracking","Pre and post assessments","Finance: budget vs. actual","Data-quality audits","Leadership dashboards","Mobile web app for field officers","DPDP-compliant masking of child data"],
+  r:["Scoped a 7-level multi-stakeholder approval workflow with rollback and audit trail","Defined role access for 9 user groups","Delivered in four phases, from discovery to UAT and go-live"],
+  k:["14+ modules","9 user groups","7-level approvals"]},
+ {d:"Non-profit",ai:1,t:"AI-first program design platform for non-profits",o:"pm",s:["req","ai","rbac","product"],
+  p:"An AI-driven, multi-tenant SaaS product designed to need minimal human intervention: organisations describe themselves and AI drafts their core program documents.",
+  u:["Non-profit organisations","Reviewers","Platform admins"],
+  h:["Configurable form builder for organisation diagnostics","AI generates the Organisation Summary","AI generates the Theory of Change","7-stage document lifecycle tracking sign-off and change requests","Multi-tenant architecture"],
+  r:["Conceptualised and designed the product","Authored the BRD, user flows, role model and acceptance criteria"],
+  k:["Product design","Multi-tenant SaaS","GenAI"]},
+ {d:"Impact investment",t:"Funding assessment & investment readiness portal",o:"pm",s:["scrum","client","uat"],
+  p:"A fully dynamic portal for an enterprise-funding organisation that decides which applicants are ready for funding.",
+  u:["Applicants","Assessors","Admins"],
+  h:["Applicant onboarding","Assessments that determine funding eligibility","Admin console to configure questions, sections and scoring weightage","Changes made without any code changes"],
+  r:["Owned delivery from scoping to go-live","Made sure the assessment model stayed configurable by the client's own admins"],
+  k:["No-code config","Scoring weightage"]},
+ {d:"EdTech",t:"Role-segregated LMS for a healthcare organisation",o:"pm",s:["scrum","client","rbac"],
+  p:"A web LMS and admin panel where doctors and staff each learn on their own path, with content kept isolated by role.",
+  u:["Doctors","Staff","Admins"],
+  h:["Course and assessment creation","User onboarding","Separate learning paths for doctors and staff","Content isolated by role","Everything managed from one admin panel"],
+  r:["Owned delivery and client communication through UAT and go-live"],
+  k:["LMS","Role isolation"]},
+ {d:"EdTech",t:"Moodle LMS migration",o:"pm",s:["client","migration"],
+  p:"A move from a legacy LMS to Moodle, keeping existing courses and adding the reports the client needed.",
+  u:["Learners","Course admins"],
+  h:["Course migration from the legacy LMS","Moodle UI customisation","Custom reports built with custom code and native Moodle features"],
+  r:["Led client coordination for the whole migration"],
+  k:["Moodle","Data migration"]},
+ {d:"Corporate web",t:"Secure enterprise websites (MERN) and WordPress sites",o:"pm",s:["client","privacy"],
+  p:"Dynamic MERN-stack websites for a research institute and a renewable-energy company, plus a set of WordPress sites.",
+  u:["Client content teams","Public visitors"],
+  h:["Custom CMS for content and media","SMTP email integration","Security hardening","Independent VAPT audits","Multiple CMS-based WordPress websites"],
+  r:["Coordinated third-party VAPT audits and tracked remediation to sign-off","Coordinated design and content teams on the WordPress sites"],
+  k:["MERN","Custom CMS","VAPT"]},
+ {d:"HR-tech",ai:1,t:"AI-powered recruitment platform",o:"ba",s:["req","ai","uat"],
+  p:"A multi-industry job portal where AI runs first-round video interviews and a chatbot helps candidates find and apply for jobs.",
+  u:["Employers","Candidates","Admins"],
+  h:["AI video-interview module: employers set question sequences","Candidates answer over video and AI analyses the responses","Conversational chatbot that builds the candidate profile","Chatbot recommends matching jobs and lets candidates apply inside the chat"],
+  r:["Gathered requirements and wrote the BRD, FRD, user stories and architecture document","Designed workflows and wireframes","Ran functional QA and Postman API testing through UAT sign-off"],
+  k:["AI video interviews","Chatbot"]},
+ {d:"Consumer AI",ai:1,t:"AI family scheduling assistant",o:"ba",s:["req","ai"],
+  p:"An AI assistant that reads the school paperwork so parents don't have to, and makes sure no event is missed.",
+  u:["Parents and families"],
+  h:["Reads school circulars, documents and emails","Pulls out event dates","Adds events to the user's calendar","Sends reminders the day before and 1 hour before each event"],
+  r:["Turned client needs into BRD, FRD and user stories","Designed user journeys and coordinated QA"],
+  k:["Document AI","Calendar","Reminders"]},
+ {d:"Healthcare",ai:1,t:"AI neonatal jaundice screening app",o:"ba",s:["req","ai","uat"],
+  p:"A mobile app that helps doctors screen newborns for jaundice without a blood sample.",
+  u:["Doctors"],
+  h:["AI image analysis of the newborn","Clinical inputs combined with the image result","Screening without a blood sample"],
+  r:["Wrote the requirements and user stories","Coordinated development and QA through UAT"],
+  k:["Mobile","AI imaging","HealthTech"]}
+];
+const org={pm:"Project Manager · LitmusInk",ba:"Business Analyst · Vishvena Techno Solutions"};
+const SK={
+ scrum:["Agile / Scrum delivery","Sprint planning, stand-ups, grooming and reviews in Jira."],
+ client:["Client & stakeholder management","Primary client contact: requirement meetings, leadership reporting, change control."],
+ req:["Requirements & BRDs","BRDs, FRDs, user stories, acceptance criteria and user flows."],
+ ai:["AI / LLM products","Chatbots, AI transcripts, AI document generation and AI screening."],
+ privacy:["Security, VAPT & DPDP","Data masking, audit trails and third-party VAPT audits to sign-off."],
+ rbac:["Roles & workflows","Role-based access, permission matrices and multi-level approvals."],
+ uat:["QA & UAT","Functional and API testing, UAT coordination and defect closure."],
+ product:["AI product design","Turning an idea into a product: concept, user flows, role model and roadmap."],
+ migration:["Data migration","Moving courses and data from legacy systems to new platforms."]
+};
+const pg=$('pgrid');
+pg.innerHTML=P.map((x,i)=>`<button type="button" class="card" data-i="${i}"><div class="ctop"><span class="tag">${x.d}</span>${x.ai?'<span class="tag ai">AI</span>':''}<span class="arrow">→</span></div><h3>${x.t}</h3><p>${x.p}</p><div class="pills">${x.k.map(k=>`<span>${k}</span>`).join('')}</div><div class="who">${org[x.o]}</div></button>`).join('');
+const doms=["All","AI-powered",...new Set(P.map(x=>x.d))];let dom="All";
+$('seg').innerHTML=doms.map(d=>`<button type="button" id="d-${d.toLowerCase().replace(/\W/g,'')}" data-d="${d}" aria-pressed="${d==='All'}">${d}</button>`).join('');
+function filt(){const q=$('q').value.trim().toLowerCase();let n=0;
+  pg.querySelectorAll('.card').forEach(c=>{const x=P[c.dataset.i];const ok=(dom==='All'||x.d===dom||(dom==='AI-powered'&&x.ai))&&(!q||(x.t+' '+x.p+' '+x.h.join(' ')+' '+x.r.join(' ')+' '+x.u.join(' ')+' '+x.k.join(' ')).toLowerCase().includes(q));c.hidden=!ok;if(ok)n++});
+  $('empty').hidden=n>0;}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dom=b.dataset.d;$('seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));filt()});
+$('q').addEventListener('input',filt);
+
+const dlg=$('dlg');
+function openP(i){const x=P[i];
+  $('dbody').innerHTML=`<span class="tag">${x.d}</span><h3 id="dt">${x.t}</h3><div class="who">${org[x.o]}</div><p>${x.p}</p><h4>Who uses it</h4><div class="pills" style="margin-bottom:18px">${x.u.map(u=>`<span>${u}</span>`).join('')}</div><h4>What was delivered</h4><ul>${x.h.map(h=>`<li>${h}</li>`).join('')}</ul><h4>My role</h4><ul class="mine">${x.r.map(h=>`<li>${h}</li>`).join('')}</ul><h4>Skills applied</h4><div class="pills o">${x.s.map(s=>`<span>${SK[s][0]}</span>`).join('')}</div>`;
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}
+pg.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openP(+c.dataset.i)});
+$('dx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+let sk="privacy";
+$('skills').innerHTML=Object.keys(SK).map(k=>`<button type="button" id="sk-${k}" data-k="${k}" aria-pressed="${k===sk}">${SK[k][0]}<b>${P.filter(x=>x.s.includes(k)).length}</b></button>`).join('');
+function proof(){const list=P.filter(x=>x.s.includes(sk));
+  $('proofbox').innerHTML=`<h3>${SK[sk][0]}</h3><p>${SK[sk][1]}</p><ul class="plist">${list.map(x=>`<li><span>${x.d}</span><div>${x.t}<small>${org[x.o]}</small></div></li>`).join('')}</ul>`;}
+$('skills').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sk=b.dataset.k;$('skills').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));proof()});
+proof();
+
+const pos=(y,m)=>((y-2023)*12+m-11)/36*100;
+const R=[
+ ["Project Manager","LitmusInk","Aug 2025 – 2026",pos(2025,7),100,false,
+  ["Owned delivery of 10+ concurrent client projects: MIS platforms, telehealth portals, LMS, AI products and websites","Ran Agile/Scrum in Jira: sprint planning, daily stand-ups, backlog grooming and reviews","Managed scope, milestones, resources, risks and change requests, and report progress to client leadership","Maintained RAID logs across the portfolio and escalate blockers before they affect dates","Led data-privacy and security: DPDP data masking, role-based access, audit trails and third-party VAPT remediation to sign-off","Authored BRDs, FRDs, user stories and acceptance criteria, using AI/LLM tools to speed up documentation, status reports and risk registers"],"pm"],
+ ["Business Analyst","Vishvena Techno Solutions","May 2024 – Aug 2025",pos(2024,4),pos(2025,7),false,
+  ["Gathered client requirements and turned them into BRDs, FRDs, user stories with acceptance criteria and system architecture documents for three AI-driven products","Designed workflows, wireframes and user journeys in Figma, Balsamiq and Miro","Coordinated development, QA and design teams on sprint planning and delivery timelines","Ran functional QA and API testing in Postman through UAT sign-off"],"ba"],
+ ["Software Engineer Trainee","Paul Merchants","Dec 2023 – May 2024",0,pos(2024,4),false,
+  ["Supported requirements gathering, technical specifications and user stories for client systems","Coordinated with development and QA teams to release new features","Built the engineering foundation that later made it easy to talk architecture and APIs with developers"],null]
+];
+$('roles').innerHTML=R.map((r,i)=>`<button type="button" role="tab" id="role${i}" data-i="${i}" aria-selected="${i===0}"><b>${r[0]}</b><span>${r[1]} · ${r[2]}</span></button>`).join('');
+function role(i){const r=R[i];
+  $('roles').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+  const pj=r[7]?P.filter(x=>x.o===r[7]).map(x=>`<span>${x.t}</span>`).join(''):'';
+  $('rpanel').innerHTML=`<div class="rhead"><div><h3>${r[0]}</h3><small>${r[1]}</small></div><small>${r[2]}</small></div><div class="tline"><i class="${r[5]?'now':''}" style="left:${r[3]}%;width:${r[4]-r[3]}%"></i></div><div class="axis"><span>Dec 2023</span><span>Dec 2024</span><span>Dec 2025</span><span>Dec 2026</span></div><ul>${r[6].map(x=>`<li>${x}</li>`).join('')}</ul>${pj?`<div class="rproj"><h4>Key projects</h4><div class="pills">${pj}</div></div>`:''}`;}
+$('roles').addEventListener('click',e=>{const b=e.target.closest('button');if(b)role(+b.dataset.i)});
+role(0);
+
+const kit=[
+ ["Project delivery",["End-to-end project management","Agile / Scrum","Sprint planning","SDLC","Scope, timeline & budget tracking","RAID","Change requests","Resource allocation","Multi-project portfolio","Project closure"]],
+ ["Stakeholder & vendor management",["Client communication","Status reporting","Escalation management","Cross-functional teams","Vendor / VAPT coordination","UAT coordination & sign-off"]],
+ ["Business analysis",["Requirements elicitation","BRD","FRD","PRD","User stories","Acceptance criteria","Process mapping","Workflow design","Gap analysis","RBAC matrix","Data migration"]],
+ ["AI & product",["GenAI / LLM integration","Web & WhatsApp chatbots","AI document analysis","Product design","Product roadmapping","Backlog prioritisation","Third-party API integration","Prompt engineering"]],
+ ["Compliance & security",["DPDP Act 2023","Data masking","Role-based access control","Audit trails","VAPT coordination & remediation"]],
+ ["Domains",["Healthcare & telehealth","Non-profit / NGO: grants, programs, M&E","Social-impact investment","EdTech & LMS","HR-tech / recruitment","Corporate websites"]]
+];
+$('kit').innerHTML=kit.map(([h,c])=>`<div class="tile"><h3>${h}</h3><div class="pills">${c.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+const tools=["Jira","Trello","Miro","Figma","Balsamiq","Postman","Excel","PowerPoint","Google Sheets","MongoDB","Express","React","Node.js","Python","Django","Angular","JavaScript","SQL","HTML","CSS","WordPress","Moodle","SMTP","Prompt engineering","Generative AI"];
+$('mtrack').innerHTML=[...tools,...tools].map((t,i)=>`<span${i>=tools.length?' aria-hidden="true"':''}>${t}</span>`).join('');
+
+document.addEventListener('pointermove',e=>{const t=e.target.closest('.tile,.card');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--x',(e.clientX-r.left)+'px');t.style.setProperty('--y',(e.clientY-r.top)+'px')});
+const links=[...$('links').querySelectorAll('a')];
+const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['how','why','proof','projects','career','toolkit'].forEach(id=>spy.observe($(id)));
+addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.copy);toast('Copied '+b.dataset.copy)}catch{toast('Select the text above to copy it')}});
+
+addEventListener('claude:export',e=>e.detail.setRows('#pgrid',P.map(x=>({Project:x.t,Domain:x.d,Role:org[x.o],Summary:x.p,Users:x.u.join('; '),Delivered:x.h.join('; '),"My role":x.r.join('; ')}))));
+}
+</script>
+</body>
+</html>
