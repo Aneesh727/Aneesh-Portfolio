@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aneesh Garg</title>
-<meta name="claude:search" content="An interactive personal portfolio for an IT project manager in a dark black and blue theme. Visitors step through a delivery pipeline, pick a skill to see the projects that prove it, open project details, and switch between career roles. Also known as a resume website or professional profile.">
+<meta name="claude:search" content="An interactive personal portfolio for an IT project manager in a dark black and blue theme. Visitors step through a delivery pipeline, pick a skill to see the projects that prove it, see notable clients and achievements, open project details, and switch between career roles. Also known as a resume website or professional profile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -144,6 +144,14 @@ nav .wrap{display:flex;align-items:center;gap:16px}
 .card .who{margin-top:auto;font-size:13px;color:var(--dim);padding-top:12px;border-top:1px solid var(--line)}
 .empty{color:var(--mute);padding:30px;text-align:center;border:1px dashed var(--line2);border-radius:18px}
 .nda{font-size:13.5px;color:var(--dim);margin-top:18px}
+.clients{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.clients div{background:var(--s1);padding:18px 20px}
+.clients b{display:block;font:600 19px "Space Grotesk";color:var(--ink)}
+.clients span{font-size:13.5px;color:var(--mute)}
+.wins{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.wins li{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px;font-size:15.5px;color:#c4cbe0}
+.wins li strong{display:block;font:700 34px/1 "Space Grotesk";color:var(--sky);margin-bottom:10px}
+.card .cl{font-size:13px;color:var(--mute);font-style:italic;margin-top:-6px}
 
 dialog{width:min(640px,calc(100% - 32px));max-height:calc(100% - 48px);padding:0;border:1px solid var(--line2);border-radius:20px;background:var(--s1);color:var(--ink);box-shadow:0 40px 100px -20px #000}
 dialog::backdrop{background:rgba(2,3,8,.72);backdrop-filter:blur(6px)}
@@ -223,7 +231,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <nav aria-label="Sections"><div class="wrap">
   <a class="logo" href="#top"><i>AG</i>Aneesh Garg</a>
   <div class="links" id="links">
-    <a href="#how">Process</a><a href="#why">Why me</a><a href="#proof">Skills</a><a href="#projects">Projects</a><a href="#career">Career</a><a href="#toolkit">Toolkit</a>
+    <a href="#how">Process</a><a href="#wins">Clients</a><a href="#why">Why me</a><a href="#proof">Skills</a><a href="#projects">Projects</a><a href="#career">Career</a><a href="#toolkit">Toolkit</a>
   </div>
   <a class="navcta" href="#contact">Hire me</a>
 </div></nav>
@@ -232,8 +240,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap hgrid">
     <div>
       <div class="status"><b></b>Available to join immediately</div>
-      <h1>I turn client ideas into <em>shipped software.</em><span>Aneesh Garg · Project Manager · Business Analyst</span></h1>
-      <p>Three years delivering 12+ complex, data-driven web, mobile and AI products for healthcare, non-profit, social-impact investment, EdTech and HR-tech clients. I take each one from requirement discovery and BRDs through Agile sprints, UAT and VAPT security testing to go-live, and at LitmusInk I ran 10+ of them at the same time. I'm available to join immediately.</p>
+      <h1>I turn client ideas into <em>shipped software.</em><span>Aneesh Garg · Project Manager &amp; Coordinator</span></h1>
+      <p>Three years delivering 13+ web, mobile and AI products for clients including ChildFund India, Villgro, ReNew and Sa-Dhan, across healthcare, non-profit, social-impact investment, EdTech, HR-tech and market research. I take each one from requirement discovery and BRDs through Agile sprints, UAT and VAPT security testing to go-live, and at LitmusInk I ran 10+ of them at the same time. I'm available to join immediately.</p>
       <div class="cta">
         <a class="btn pri" href="#projects">View my work →</a>
         <a class="btn" href="#contact">Hire me</a>
@@ -253,8 +261,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap srow">
     <div><strong>3 yrs</strong><span>in software delivery</span></div>
     <div><strong>10+</strong><span>client projects run at the same time</span></div>
-    <div><strong>12+</strong><span>products delivered</span></div>
-    <div><strong>6</strong><span>industry domains served</span></div>
+    <div><strong>13+</strong><span>products delivered</span></div>
+    <div><strong>5</strong><span>industries served</span></div>
+  </div>
+</section>
+
+<section class="band" id="wins">
+  <div class="wrap">
+    <div class="kick">Notable clients</div>
+    <div class="clients" id="clients"></div>
+    <div class="kick" style="margin-top:40px">Notable achievements</div>
+    <h2>The record so far.</h2>
+    <ol class="wins" id="winlist"></ol>
   </div>
 </section>
 
@@ -283,7 +301,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap">
     <div class="kick">Selected work</div>
     <h2>Products I've delivered</h2>
-    <p class="lede">Eleven of the 12+ products I've delivered. Click any card for who uses it, what shipped and what I did.</p>
+    <p class="lede">13+ products, grouped by client. Click any card for who uses it, what shipped and what I did.</p>
     <div class="bar2">
       <div class="seg" id="seg" role="group" aria-label="Filter by domain"></div>
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search projects" aria-label="Search projects"></label>
@@ -300,7 +318,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap">
     <div class="kick">Career</div>
     <h2>Three years, three steps up.</h2>
-    <p class="lede">Engineering trainee, then business analyst, then project manager. Each role added a layer: how software is built, then how requirements are written, then owning delivery end to end.</p>
+    <p class="lede">From Software Engineer Trainee to Project Manager in 20 months. Each role added a layer: how software is built, then how requirements are written and products coordinated, then owning delivery end to end.</p>
     <div class="career">
       <div class="roles" id="roles" role="tablist" aria-label="Roles"></div>
       <div class="rpanel" id="rpanel" role="tabpanel"></div>
@@ -382,79 +400,79 @@ const why=[
  ["w2","chat",'<h3>The bridge between everyone</h3><p>Clients, developers, QA, design and <em>third-party vendors</em>: I report to client leadership and keep scope honest through change requests.</p>'],
  ["w2","shield",'<h3>Security built in</h3><p>DPDP Act 2023 masking, RBAC and audit trails; <em>third-party VAPT</em> audits tracked to sign-off.</p>'],
  ["w2","code",'<h3>Technical enough to push back</h3><p>An engineering background in <em>React, Node.js, Django and SQL</em>, plus hands-on Postman API testing.</p>'],
- ["w6","spark",'<h3>AI features, shipped</h3><p>WhatsApp and web chatbots, AI consultation transcripts, AI video interviews, AI document generation and <em>AI image-based medical screening</em>. I also use LLM tools and prompt engineering to speed up my own BRDs, PRDs, status reports and risk registers.</p>']
+ ["w6","spark",'<h3>AI features, shipped</h3><p>WhatsApp and web chatbots, AI consultation transcripts, AI video surveys in 23 Indian languages, AI video interviews, AI document generation and <em>AI image-based medical screening</em>. I also use LLM tools and prompt engineering to speed up my own BRDs, PRDs, status reports and risk registers.</p>']
 ];
 $('bento').innerHTML=why.map(([c,i,h])=>`<div class="tile ${c}"><div class="ic"><svg viewBox="0 0 24 24">${ic[i]}</svg></div>${h}</div>`).join('');
 
 const P=[
- {d:"Healthcare",ai:1,t:"Healthcare outreach & telehealth platform (HIV care)",o:"pm",s:["scrum","client","ai","privacy","uat","rbac"],
-  p:"A multi-role, data-driven platform that connects people seeking HIV care with outreach representatives and doctors, from booking a test to a video consultation.",
+ {d:"Healthcare",ai:1,t:"Netreach: healthcare telehealth platform (HIV care)",c:"LitmusInk client · healthcare",o:"pm",s:["scrum","client","ai","privacy","uat","rbac"],
+  p:"A 4-role, data-driven platform that connects people seeking HIV care with outreach representatives and doctors, from booking a test to a video consultation.",
   u:["Patients","Outreach representatives","Doctors","Admins"],
   h:["HIV test booking for patients","Patient-to-representative chat","Audio and video doctor consultations","AI consultation transcripts and analysis","AI chatbot on web and WhatsApp for FAQs and appointment booking","AI data analysis and admin dashboards for reporting","DPDP Act-compliant handling of sensitive health data"],
-  r:["Owned delivery from discovery through UAT, deployment and post-launch support","Ran the Scrum sprints in Jira and reported progress to client leadership","Led the privacy workstream: data masking, role-based access and audit trails"],
+  r:["Led delivery from discovery through UAT, deployment and post-launch support","Ran the Scrum sprints in JIRA and reported progress to client leadership","Led DPDP Act 2023 compliance: data masking, role-based access and audit trails"],
   k:["4 user roles","Web + WhatsApp AI","DPDP"]},
- {d:"Healthcare",t:"Patient engagement MIS with medication inventory",o:"pm",s:["scrum","client","uat"],
-  p:"A companion MIS for the same healthcare client, built to convert prospects into clients and make sure patients never run out of medication.",
-  u:["Client's outreach and operations teams"],
-  h:["Patient records","Document repository for payment receipts and lab reports","Medication inventory and dispatch","Payment tracking","Refill-due tracking that triggers outreach before a patient's medication runs out"],
-  r:["Owned delivery alongside the telehealth platform for the same client","Managed scope, milestones and change requests through to go-live"],
+ {d:"Healthcare",t:"VARHAD: patient MIS with medication inventory",c:"LitmusInk client · healthcare",o:"pm",s:["scrum","client","uat"],
+  p:"A patient MIS built to convert prospects into clients and make sure patients never run out of medicine.",
+  u:["Outreach and operations teams"],
+  h:["Patient records","Document repository for payment receipts and lab reports","Medication inventory and dispatch","Payment tracking","Refill alerts that prompt outreach before patients run out of medicine"],
+  r:["Owned delivery and managed scope, milestones and change requests through to go-live"],
   k:["Inventory","Refill alerts","MIS"]},
- {d:"Non-profit",t:"Program, grants & budget MIS (14+ modules)",o:"pm",s:["scrum","client","req","rbac","privacy","uat"],
-  p:"An enterprise MIS for a government-affiliated child-welfare non-profit, covering everything from annual plans and grants to child records and leadership dashboards.",
+ {d:"Non-profit",t:"ChildFund: non-profit grants & program MIS (14 modules)",c:"ChildFund India, a child-focused NGO in 12 states",o:"pm",s:["scrum","client","req","rbac","privacy","uat"],
+  p:"An enterprise MIS for ChildFund India covering everything from annual plans and grants to child records and leadership dashboards.",
   u:["9 user groups","Field officers","Finance","Leadership"],
   h:["Annual planning and budgeting","Grants management","Child beneficiary records","Government-scheme enrolment tracking","Pre and post assessments","Finance: budget vs. actual","Data-quality audits","Leadership dashboards","Mobile web app for field officers","DPDP-compliant masking of child data"],
-  r:["Scoped a 7-level multi-stakeholder approval workflow with rollback and audit trail","Defined role access for 9 user groups","Delivered in four phases, from discovery to UAT and go-live"],
-  k:["14+ modules","9 user groups","7-level approvals"]},
- {d:"Non-profit",ai:1,t:"AI-first program design platform for non-profits",o:"pm",s:["req","ai","rbac","product"],
-  p:"An AI-driven, multi-tenant SaaS product designed to need minimal human intervention: organisations describe themselves and AI drafts their core program documents.",
-  u:["Non-profit organisations","Reviewers","Platform admins"],
+  r:["Delivered all 14 modules in four phases, from discovery to UAT and go-live","Scoped a 7-level multi-stakeholder approval workflow with rollback and audit trail","Defined role access for 9 user groups"],
+  k:["14 modules","9 user groups","7-level approvals"]},
+ {d:"Non-profit",ai:1,t:"OutKompass: AI program design product for non-profits",c:"LitmusInk product · non-profit strategy",o:"pm",s:["req","ai","rbac","product"],
+  p:"An AI-first, multi-tenant SaaS product designed from concept: organisations describe themselves and AI drafts their strategy documents.",
+  u:["3 user roles: organisations, reviewers and admins"],
   h:["Configurable form builder for organisation diagnostics","AI generates the Organisation Summary","AI generates the Theory of Change","7-stage document lifecycle tracking sign-off and change requests","Multi-tenant architecture"],
-  r:["Conceptualised and designed the product","Authored the BRD, user flows, role model and acceptance criteria"],
-  k:["Product design","Multi-tenant SaaS","GenAI"]},
- {d:"Impact investment",t:"Funding assessment & investment readiness portal",o:"pm",s:["scrum","client","uat"],
-  p:"A fully dynamic portal for an enterprise-funding organisation that decides which applicants are ready for funding.",
+  r:["Designed the product from concept","Authored the BRD, user flows, role model and acceptance criteria"],
+  k:["Product design","3 user roles","GenAI"]},
+ {d:"Impact investment",t:"Villgro: funding assessment portal",c:"Villgro, India's oldest social-enterprise incubator",o:"pm",s:["scrum","client","uat"],
+  p:"A fully dynamic portal that assesses which applicants are ready for funding.",
   u:["Applicants","Assessors","Admins"],
-  h:["Applicant onboarding","Assessments that determine funding eligibility","Admin console to configure questions, sections and scoring weightage","Changes made without any code changes"],
-  r:["Owned delivery from scoping to go-live","Made sure the assessment model stayed configurable by the client's own admins"],
+  h:["Applicant onboarding","Assessments that determine funding eligibility","Admins change questions, sections and scoring weightage","No code changes needed to reconfigure assessments"],
+  r:["Owned delivery from scoping to go-live","Kept the assessment model configurable by Villgro's own admins"],
   k:["No-code config","Scoring weightage"]},
- {d:"EdTech",t:"Role-segregated LMS for a healthcare organisation",o:"pm",s:["scrum","client","rbac"],
-  p:"A web LMS and admin panel where doctors and staff each learn on their own path, with content kept isolated by role.",
-  u:["Doctors","Staff","Admins"],
-  h:["Course and assessment creation","User onboarding","Separate learning paths for doctors and staff","Content isolated by role","Everything managed from one admin panel"],
-  r:["Owned delivery and client communication through UAT and go-live"],
-  k:["LMS","Role isolation"]},
- {d:"EdTech",t:"Moodle LMS migration",o:"pm",s:["client","migration"],
-  p:"A move from a legacy LMS to Moodle, keeping existing courses and adding the reports the client needed.",
-  u:["Learners","Course admins"],
-  h:["Course migration from the legacy LMS","Moodle UI customisation","Custom reports built with custom code and native Moodle features"],
-  r:["Led client coordination for the whole migration"],
-  k:["Moodle","Data migration"]},
- {d:"Corporate web",t:"Secure enterprise websites (MERN) and WordPress sites",o:"pm",s:["client","privacy"],
-  p:"Dynamic MERN-stack websites for a research institute and a renewable-energy company, plus a set of WordPress sites.",
-  u:["Client content teams","Public visitors"],
-  h:["Custom CMS for content and media","SMTP email integration","Security hardening","Independent VAPT audits","Multiple CMS-based WordPress websites"],
-  r:["Coordinated third-party VAPT audits and tracked remediation to sign-off","Coordinated design and content teams on the WordPress sites"],
+ {d:"EdTech",t:"IRLLIC, TNS & Sa-Dhan: learning management systems",c:"Sa-Dhan, an RBI-recognised microfinance SRO",o:"pm",s:["scrum","client","rbac","migration"],
+  p:"Three learning platforms: a role-segregated LMS, a Moodle migration and Sa-Dhan's LMS.",
+  u:["Doctors","Staff","Learners","Course admins"],
+  h:["2-role LMS where doctors and staff learn on separate, isolated paths from one admin panel","Course and assessment creation and user onboarding","Legacy-LMS-to-Moodle migration with UI customisation and custom reports","Sa-Dhan's LMS"],
+  r:["Delivered the LMS builds and led client coordination for the Moodle migration"],
+  k:["3 LMS","Moodle","Migration"]},
+ {d:"Corporate web",t:"IMEC, ReNew, IWWAGE & Ahvaan: websites",c:"ReNew, India's 2nd-largest renewable energy company",o:"pm",s:["client","privacy"],
+  p:"Dynamic websites for corporate and non-profit organisations, plus several WordPress sites.",
+  u:["ReNew: renewable energy","IWWAGE: women's economic empowerment research","Ahvaan Trust: school education with state governments","IMEC"],
+  h:["Custom CMS for content and media","SMTP email integration","Security hardening","Independent VAPT audits, with every finding tracked to closure","Multiple WordPress websites for other organisations"],
+  r:["Coordinated independent VAPT audits and tracked every finding to closure","Coordinated design and content teams"],
   k:["MERN","Custom CMS","VAPT"]},
- {d:"HR-tech",ai:1,t:"AI-powered recruitment platform",o:"ba",s:["req","ai","uat"],
-  p:"A multi-industry job portal where AI runs first-round video interviews and a chatbot helps candidates find and apply for jobs.",
+ {d:"Market research",ai:1,t:"AskingIndia: AI video survey platform",c:"Built from scratch, from client ideation to launch",o:"ba",s:["client","req","ai","scrum","uat","product"],
+  p:"A platform where people answer surveys on video from their phone, in 23 Indian languages, and AI turns the answers into insight.",
+  u:["Survey respondents","Researchers","Admins"],
+  h:["Video survey answers recorded on the phone","23 Indian languages","AI transcripts","Theme and sentiment tagging","Filterable insights dashboard"],
+  r:["Coordinated the product from scratch as Project Coordinator: client ideation, requirements, design, development and launch","Wrote the requirements and user stories, and ran sprint planning and UAT"],
+  k:["23 languages","AI transcripts","Sentiment"]},
+ {d:"HR-tech",ai:1,t:"SWAYAM: AI recruitment platform",c:"HR-tech",o:"ba",s:["req","ai","uat"],
+  p:"A multi-industry job portal where AI runs video interviews and a chatbot matches candidates to jobs.",
   u:["Employers","Candidates","Admins"],
-  h:["AI video-interview module: employers set question sequences","Candidates answer over video and AI analyses the responses","Conversational chatbot that builds the candidate profile","Chatbot recommends matching jobs and lets candidates apply inside the chat"],
-  r:["Gathered requirements and wrote the BRD, FRD, user stories and architecture document","Designed workflows and wireframes","Ran functional QA and Postman API testing through UAT sign-off"],
+  h:["AI video-interview module: employers set question sequences","Candidates answer over video and AI analyses the responses","Chatbot that builds the candidate profile and matches them to jobs","Candidates apply inside the chat"],
+  r:["Wrote the BRD, FRD, user stories and architecture document","Designed workflows and wireframes","Ran functional QA and Postman API testing through UAT sign-off"],
   k:["AI video interviews","Chatbot"]},
- {d:"Consumer AI",ai:1,t:"AI family scheduling assistant",o:"ba",s:["req","ai"],
-  p:"An AI assistant that reads the school paperwork so parents don't have to, and makes sure no event is missed.",
+ {d:"Consumer AI",ai:1,t:"Meet Poppins: AI scheduling assistant",c:"Consumer AI · family scheduling",o:"ba",s:["req","ai"],
+  p:"An AI assistant that reads the school paperwork so parents don't have to.",
   u:["Parents and families"],
-  h:["Reads school circulars, documents and emails","Pulls out event dates","Adds events to the user's calendar","Sends reminders the day before and 1 hour before each event"],
+  h:["Reads school circulars, documents and emails","Pulls out event dates","Adds events to the calendar","Sends reminders 1 day and 1 hour before each event"],
   r:["Turned client needs into BRD, FRD and user stories","Designed user journeys and coordinated QA"],
   k:["Document AI","Calendar","Reminders"]},
- {d:"Healthcare",ai:1,t:"AI neonatal jaundice screening app",o:"ba",s:["req","ai","uat"],
-  p:"A mobile app that helps doctors screen newborns for jaundice without a blood sample.",
+ {d:"Healthcare",ai:1,t:"ClikJaundice: AI neonatal jaundice screening app",c:"HealthTech · AI screening",o:"ba",s:["req","ai","uat"],
+  p:"A mobile app that helps doctors screen newborns for jaundice from a photo, without a blood sample.",
   u:["Doctors"],
-  h:["AI image analysis of the newborn","Clinical inputs combined with the image result","Screening without a blood sample"],
+  h:["AI screening from a photo of the newborn","Clinical inputs combined with the result","No blood sample needed"],
   r:["Wrote the requirements and user stories","Coordinated development and QA through UAT"],
   k:["Mobile","AI imaging","HealthTech"]}
 ];
-const org={pm:"Project Manager · LitmusInk",ba:"Business Analyst · Vishvena Techno Solutions"};
+const org={pm:"Project Manager · LitmusInk",ba:"Business Analyst & Project Coordinator · Vishvena Techno Solutions"};
 const SK={
  scrum:["Agile / Scrum delivery","Sprint planning, stand-ups, grooming and reviews in Jira."],
  client:["Client & stakeholder management","Primary client contact: requirement meetings, leadership reporting, change control."],
@@ -467,18 +485,18 @@ const SK={
  migration:["Data migration","Moving courses and data from legacy systems to new platforms."]
 };
 const pg=$('pgrid');
-pg.innerHTML=P.map((x,i)=>`<button type="button" class="card" data-i="${i}"><div class="ctop"><span class="tag">${x.d}</span>${x.ai?'<span class="tag ai">AI</span>':''}<span class="arrow">→</span></div><h3>${x.t}</h3><p>${x.p}</p><div class="pills">${x.k.map(k=>`<span>${k}</span>`).join('')}</div><div class="who">${org[x.o]}</div></button>`).join('');
+pg.innerHTML=P.map((x,i)=>`<button type="button" class="card" data-i="${i}"><div class="ctop"><span class="tag">${x.d}</span>${x.ai?'<span class="tag ai">AI</span>':''}<span class="arrow">→</span></div><h3>${x.t}</h3>${x.c?`<span class="cl">${x.c}</span>`:''}<p>${x.p}</p><div class="pills">${x.k.map(k=>`<span>${k}</span>`).join('')}</div><div class="who">${org[x.o]}</div></button>`).join('');
 const doms=["All","AI-powered",...new Set(P.map(x=>x.d))];let dom="All";
 $('seg').innerHTML=doms.map(d=>`<button type="button" id="d-${d.toLowerCase().replace(/\W/g,'')}" data-d="${d}" aria-pressed="${d==='All'}">${d}</button>`).join('');
 function filt(){const q=$('q').value.trim().toLowerCase();let n=0;
-  pg.querySelectorAll('.card').forEach(c=>{const x=P[c.dataset.i];const ok=(dom==='All'||x.d===dom||(dom==='AI-powered'&&x.ai))&&(!q||(x.t+' '+x.p+' '+x.h.join(' ')+' '+x.r.join(' ')+' '+x.u.join(' ')+' '+x.k.join(' ')).toLowerCase().includes(q));c.hidden=!ok;if(ok)n++});
+  pg.querySelectorAll('.card').forEach(c=>{const x=P[c.dataset.i];const ok=(dom==='All'||x.d===dom||(dom==='AI-powered'&&x.ai))&&(!q||(x.t+' '+(x.c||'')+' '+x.p+' '+x.h.join(' ')+' '+x.r.join(' ')+' '+x.u.join(' ')+' '+x.k.join(' ')).toLowerCase().includes(q));c.hidden=!ok;if(ok)n++});
   $('empty').hidden=n>0;}
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dom=b.dataset.d;$('seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));filt()});
 $('q').addEventListener('input',filt);
 
 const dlg=$('dlg');
 function openP(i){const x=P[i];
-  $('dbody').innerHTML=`<span class="tag">${x.d}</span><h3 id="dt">${x.t}</h3><div class="who">${org[x.o]}</div><p>${x.p}</p><h4>Who uses it</h4><div class="pills" style="margin-bottom:18px">${x.u.map(u=>`<span>${u}</span>`).join('')}</div><h4>What was delivered</h4><ul>${x.h.map(h=>`<li>${h}</li>`).join('')}</ul><h4>My role</h4><ul class="mine">${x.r.map(h=>`<li>${h}</li>`).join('')}</ul><h4>Skills applied</h4><div class="pills o">${x.s.map(s=>`<span>${SK[s][0]}</span>`).join('')}</div>`;
+  $('dbody').innerHTML=`<span class="tag">${x.d}</span><h3 id="dt">${x.t}</h3><div class="who">${x.c?x.c+' · ':''}${org[x.o]}</div><p>${x.p}</p><h4>Who uses it</h4><div class="pills" style="margin-bottom:18px">${x.u.map(u=>`<span>${u}</span>`).join('')}</div><h4>What was delivered</h4><ul>${x.h.map(h=>`<li>${h}</li>`).join('')}</ul><h4>My role</h4><ul class="mine">${x.r.map(h=>`<li>${h}</li>`).join('')}</ul><h4>Skills applied</h4><div class="pills o">${x.s.map(s=>`<span>${SK[s][0]}</span>`).join('')}</div>`;
   if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}
 pg.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openP(+c.dataset.i)});
 $('dx').addEventListener('click',()=>dlg.close());
@@ -494,9 +512,9 @@ proof();
 const pos=(y,m)=>((y-2023)*12+m-11)/36*100;
 const R=[
  ["Project Manager","LitmusInk","Aug 2025 – Dec 2026",pos(2025,7),100,false,
-  ["Owned delivery of 10+ concurrent client projects: MIS platforms, telehealth portals, LMS, AI products and websites","Ran Agile/Scrum in Jira: sprint planning, daily stand-ups, backlog grooming and reviews","Managed scope, milestones, resources, risks and change requests, and report progress to client leadership","Maintained RAID logs across the portfolio and escalate blockers before they affect dates","Led data-privacy and security: DPDP data masking, role-based access, audit trails and third-party VAPT remediation to sign-off","Authored BRDs, FRDs, user stories and acceptance criteria, using AI/LLM tools to speed up documentation, status reports and risk registers"],"pm"],
- ["Business Analyst","Vishvena Techno Solutions","May 2024 – Aug 2025",pos(2024,4),pos(2025,7),false,
-  ["Gathered client requirements and turned them into BRDs, FRDs, user stories with acceptance criteria and system architecture documents for three AI-driven products","Designed workflows, wireframes and user journeys in Figma, Balsamiq and Miro","Coordinated development, QA and design teams on sprint planning and delivery timelines","Ran functional QA and API testing in Postman through UAT sign-off"],"ba"],
+  ["Owned delivery of 10+ concurrent client projects: MIS platforms, telehealth portals, LMS, AI products and websites","Ran Agile/Scrum in Jira: sprint planning, daily stand-ups, backlog grooming and reviews","Managed scope, milestones, resources, risks and change requests, and report progress to client leadership","Maintained RAID logs across the portfolio and escalate blockers before they affect dates","Led DPDP Act 2023 compliance on 2 platforms holding health and child data: data masking, role-based access and audit trails","Coordinated independent VAPT audits for public websites and tracked every finding to closure","Authored BRDs, FRDs, user stories and acceptance criteria, using AI/LLM tools to speed up documentation, status reports and risk registers"],"pm"],
+ ["Business Analyst & Project Coordinator","Vishvena Techno Solutions","May 2024 – Aug 2025",pos(2024,4),pos(2025,7),false,
+  ["Coordinated AskingIndia from scratch, from client ideation and requirements through design, development and launch","Wrote BRDs, FRDs, user stories and acceptance criteria for 4 products, giving developers build-ready requirements","Designed wireframes and user flows in Figma, Balsamiq and Miro","Ran sprint planning, Postman API testing and UAT sign-off"],"ba"],
  ["Software Engineer Trainee","Paul Merchants","Dec 2023 – May 2024",0,pos(2024,4),false,
   ["Supported requirements gathering, technical specifications and user stories for client systems","Coordinated with development and QA teams to release new features","Built the engineering foundation that later made it easy to talk architecture and APIs with developers"],null]
 ];
@@ -514,7 +532,7 @@ const kit=[
  ["Business analysis",["Requirements elicitation","BRD","FRD","PRD","User stories","Acceptance criteria","Process mapping","Workflow design","Gap analysis","RBAC matrix","Data migration"]],
  ["AI & product",["GenAI / LLM integration","Web & WhatsApp chatbots","AI document analysis","Product design","Product roadmapping","Backlog prioritisation","Third-party API integration","Prompt engineering"]],
  ["Compliance & security",["DPDP Act 2023","Data masking","Role-based access control","Audit trails","VAPT coordination & remediation"]],
- ["Domains",["Healthcare & telehealth","Non-profit / NGO: grants, programs, M&E","Social-impact investment","EdTech & LMS","HR-tech / recruitment","Corporate websites"]]
+ ["Domains",["Healthcare & telehealth","Non-profit / NGO: grants, programs, M&E","Social-impact investment","EdTech & LMS","HR-tech / recruitment","Market research","Corporate websites"]]
 ];
 $('kit').innerHTML=kit.map(([h,c])=>`<div class="tile"><h3>${h}</h3><div class="pills">${c.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 const tools=["Jira","Trello","Miro","Figma","Balsamiq","Postman","Excel","PowerPoint","Google Sheets","MongoDB","Express","React","Node.js","Python","Django","Angular","JavaScript","SQL","HTML","CSS","WordPress","Moodle","SMTP","Prompt engineering","Generative AI"];
@@ -523,12 +541,16 @@ $('mtrack').innerHTML=[...tools,...tools].map((t,i)=>`<span${i>=tools.length?' a
 document.addEventListener('pointermove',e=>{const t=e.target.closest('.tile,.card');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--x',(e.clientX-r.left)+'px');t.style.setProperty('--y',(e.clientY-r.top)+'px')});
 const links=[...$('links').querySelectorAll('a')];
 const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['how','why','proof','projects','career','toolkit'].forEach(id=>spy.observe($(id)));
+['how','wins','why','proof','projects','career','toolkit'].forEach(id=>spy.observe($(id)));
 addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
   try{await navigator.clipboard.writeText(b.dataset.copy);toast('Copied '+b.dataset.copy)}catch{toast('Select the text above to copy it')}});
 
+const clients=[["ChildFund India","Child-focused NGO in 12 states"],["Villgro","India's oldest social-enterprise incubator"],["ReNew","India's 2nd-largest renewable energy company"],["Sa-Dhan","RBI-recognised microfinance SRO"],["IWWAGE","Women's economic empowerment research"],["Ahvaan Trust","School education with state governments"],["IMEC","Corporate website"]];
+$('clients').innerHTML=clients.map(([n,d])=>`<div><b>${n}</b><span>${d}</span></div>`).join('');
+const wins=[["20 mo","From Software Engineer Trainee to Project Manager"],["0 → 1","Built AskingIndia from scratch as Project Coordinator, from client ideation to launch"],["2","Platforms holding sensitive health and child data brought in line with the DPDP Act 2023"]];
+$('winlist').innerHTML=wins.map(([n,t])=>`<li><strong>${n}</strong>${t}</li>`).join('');
 addEventListener('claude:export',e=>e.detail.setRows('#pgrid',P.map(x=>({Project:x.t,Domain:x.d,Role:org[x.o],Summary:x.p,Users:x.u.join('; '),Delivered:x.h.join('; '),"My role":x.r.join('; ')}))));
 }
 </script>
