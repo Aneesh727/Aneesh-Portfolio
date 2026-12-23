@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aneesh Garg</title>
-<meta name="claude:search" content="An interactive personal portfolio for an IT project manager in a dark green, mint and gold theme. Visitors step through a delivery pipeline, pick a skill to see the projects that prove it, see notable clients and achievements, open project details, and switch between career roles. Also known as a resume website or professional profile.">
+<meta name="claude:search" content="An interactive personal portfolio for an IT project manager in a dark green, mint and gold theme. Visitors step through a delivery pipeline, pick a skill to see the projects that prove it, read how he handles problems with a case study, see notable clients and achievements, open project details, and switch between career roles. Also known as a resume website or professional profile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -153,6 +153,40 @@ nav .wrap{display:flex;align-items:center;gap:16px}
 .wins li strong{display:block;font:700 34px/1 "Space Grotesk";color:var(--sky);margin-bottom:10px}
 .card .cl{font-size:13px;color:var(--mute);font-style:italic;margin-top:-6px}
 
+.pbook{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:pb}
+.pbook li{counter-increment:pb;position:relative;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .25s,transform .25s}
+.pbook li:hover{border-color:var(--line2);transform:translateY(-3px)}
+.pbook li::before{content:"0" counter(pb);display:block;font:700 14px "Space Grotesk";color:var(--acc);margin-bottom:12px}
+.pbook h3{font-size:17px;margin-bottom:8px}
+.pbook p{color:var(--mute);font-size:14.5px;margin:0}
+.crit{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:16px 20px;border-radius:14px;border:1px solid rgba(217,164,58,.35);background:rgba(217,164,58,.07);font-size:15px;color:#c6d6cf}
+.crit b{flex:none;font:600 13px "Space Grotesk";color:#f3d98b;padding:3px 10px;border-radius:20px;border:1px solid rgba(217,164,58,.45);margin-top:1px}
+.case{margin-top:48px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.cmeta{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,28px)}
+.cmeta small{display:block;color:var(--sky);font-size:13px;margin-bottom:10px}
+.cmeta h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+.cmeta p{color:var(--mute);font-size:15px;margin:0}
+.cmeta dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:18px 0 0;font-size:14px}
+.cmeta dt{color:var(--dim)}.cmeta dd{margin:0;color:#c6d6cf}
+.cstory{background:var(--s1);border:1px solid var(--line2);border-radius:18px;padding:clamp(18px,2.6vw,26px)}
+.ctabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.ctabs button{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;font-size:14px;font-weight:500;text-align:left;transition:all .2s}
+.ctabs button i{display:block;font-style:normal;font:700 12px "Space Grotesk";color:var(--dim);margin-bottom:2px}
+.ctabs button:hover{border-color:var(--sky)}
+.ctabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.ctabs button[aria-selected=true] i{color:#f3d98b}
+.cpanel h4{margin:0 0 8px;font:600 20px "Space Grotesk"}
+.cpanel p{color:#c6d6cf;font-size:15.5px}
+.cpanel ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.cpanel li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;color:#c6d6cf;font-size:15px}
+.cpanel li::before{content:"→";color:var(--sky)}
+.cnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.cnav button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--s2);cursor:pointer;font-size:14px;font-weight:600}
+.cnav button:disabled{opacity:.35;cursor:default}
+@media(max-width:1100px){.pbook{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
+@media(max-width:960px){.case{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.ctabs{grid-template-columns:repeat(2,minmax(0,1fr))}.crit{flex-direction:column;gap:10px}}
+
 dialog{width:min(640px,calc(100% - 32px));max-height:calc(100% - 48px);padding:0;border:1px solid var(--line2);border-radius:20px;background:var(--s1);color:var(--ink);box-shadow:0 40px 100px -20px #000}
 dialog::backdrop{background:rgba(2,8,6,.72);backdrop-filter:blur(6px)}
 dialog[open]{animation:pop .25s ease}
@@ -231,7 +265,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <nav aria-label="Sections"><div class="wrap">
   <a class="logo" href="#top"><i>AG</i>Aneesh Garg</a>
   <div class="links" id="links">
-    <a href="#how">Process</a><a href="#wins">Clients</a><a href="#why">Why me</a><a href="#proof">Skills</a><a href="#projects">Projects</a><a href="#career">Career</a><a href="#toolkit">Toolkit</a>
+    <a href="#how">Process</a><a href="#wins">Clients</a><a href="#why">Why me</a><a href="#proof">Skills</a><a href="#projects">Projects</a><a href="#issues">Issues</a><a href="#career">Career</a><a href="#toolkit">Toolkit</a>
   </div>
   <a class="navcta" href="#contact">Hire me</a>
 </div></nav>
@@ -313,6 +347,36 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </section>
 
 <dialog id="dlg" aria-labelledby="dt"><button class="x" id="dx" type="button" aria-label="Close">×</button><div class="dl" id="dbody"></div></dialog>
+
+<section class="band" id="issues" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="kick">When things go wrong</div>
+    <h2>How I handle problems and critical issues.</h2>
+    <p class="lede">Every project hits trouble. What matters is how early it's spotted, who hears about it and what happens next. This is how I deal with it.</p>
+    <ol class="pbook">
+      <li><h3>Spot it early</h3><p>Risks, blockers and change requests go into JIRA and a risk register from day one, and I review them every week. Most problems show up as a risk before they turn into a crisis.</p></li>
+      <li><h3>Work out the real impact</h3><p>I find out exactly what it hits: which delivery, which date, which team, which promise to the client. "It's delayed" becomes "this module moves by this many days".</p></li>
+      <li><h3>Tell people straight away</h3><p>Client leadership hears it from me first, with the facts and a plan. No surprises at the demo.</p></li>
+      <li><h3>Own the fix</h3><p>Every action gets one owner and a date. I re-plan the sprint and move the team onto work that isn't blocked, so nobody sits idle.</p></li>
+      <li><h3>Close it and learn</h3><p>I track it until it's closed, the same way I track every VAPT finding to closure, then change the process so it doesn't happen again.</p></li>
+    </ol>
+    <p class="crit"><b>Critical issues</b><span>A security finding or anything touching sensitive health or child data goes to the top of the list. It gets fixed first, the client is told the same day, and it's retested before it's signed off.</span></p>
+
+    <div class="case">
+      <div class="cmeta">
+        <small>Case study · when it got messy</small>
+        <h3>The client went quiet for two weeks at a time.</h3>
+        <p>A project where the delays weren't coming from my team, and how I got it back on track.</p>
+        <dl><dt>Project</dt><dd>MIS for a non-profit client</dd><dt>My role</dt><dd>Project Manager</dd><dt>Problem</dt><dd>~2-week waits for documents, approvals and answers</dd><dt>Result</dt><dd>Back on track and delivered</dd></dl>
+      </div>
+      <div class="cstory">
+        <div class="ctabs" id="ctabs" role="tablist" aria-label="Case study steps"></div>
+        <div class="cpanel" id="cpanel" role="tabpanel" aria-live="polite"></div>
+        <div class="cnav"><button type="button" id="cprev">← Back</button><button type="button" id="cnext">Next →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="career" style="background:var(--s1);border-block:1px solid var(--line)">
   <div class="wrap">
@@ -541,7 +605,7 @@ $('mtrack').innerHTML=[...tools,...tools].map((t,i)=>`<span${i>=tools.length?' a
 document.addEventListener('pointermove',e=>{const t=e.target.closest('.tile,.card');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--x',(e.clientX-r.left)+'px');t.style.setProperty('--y',(e.clientY-r.top)+'px')});
 const links=[...$('links').querySelectorAll('a')];
 const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['how','wins','why','proof','projects','career','toolkit'].forEach(id=>spy.observe($(id)));
+['how','wins','why','proof','projects','issues','career','toolkit'].forEach(id=>spy.observe($(id)));
 addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
@@ -551,6 +615,17 @@ const clients=[["ChildFund India","Child-focused NGO in 12 states"],["Villgro","
 $('clients').innerHTML=clients.map(([n,d])=>`<div><b>${n}</b><span>${d}</span></div>`).join('');
 const wins=[["20 mo","From Software Engineer Trainee to Project Manager"],["0 → 1","Built AskingIndia from scratch as Project Coordinator, from client ideation to launch"],["2","Platforms holding sensitive health and child data brought in line with the DPDP Act 2023"]];
 $('winlist').innerHTML=wins.map(([n,t])=>`<li><strong>${n}</strong>${t}</li>`).join('');
+const CS=[["The mess","Dates stopped meaning anything",["The timeline kept slipping, and it wasn't the team's fault.","Every time we needed documents, approvals or answers from the client, it took them almost two weeks to reply.","Each wait pushed something else back, and the team kept getting stuck waiting."]],
+["Taking charge","I made the waiting visible",["I listed everything we needed from the client, each item with an owner and a due date.","I went through that list on every weekly call, so nothing could quietly slide.","I tied each pending item to a date in the plan, so a two-week wait on a document showed up as a two-week slip on a specific delivery."]],
+["Escalating","Facts, not frustration",["When the list alone didn't move things, I took it to the client's leadership, calmly and with everything laid out on one page.","Seeing it in one place worked: they put one person in charge of getting us what we needed.","Meanwhile I moved the team onto work that didn't depend on the client, so nobody sat idle."]],
+["The outcome","Back on track and delivered",["Replies got faster, the plan became reliable again and we delivered the project.","What I do differently now: at the very start of every project, I agree what the client owes us and by when."]]];
+let ci=0;function cshow(i){ci=i;
+  $('ctabs').innerHTML=CS.map(([t],k)=>`<button type="button" role="tab" aria-selected="${k===i}" data-c="${k}"><i>0${k+1}</i>${t}</button>`).join('');
+  const [,h,b]=CS[i];$('cpanel').innerHTML=`<h4>${h}</h4><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  $('cprev').disabled=i===0;$('cnext').disabled=i===CS.length-1}
+$('ctabs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)cshow(+b.dataset.c)});
+$('cprev').onclick=()=>cshow(Math.max(0,ci-1));$('cnext').onclick=()=>cshow(Math.min(CS.length-1,ci+1));
+cshow(0);
 addEventListener('claude:export',e=>e.detail.setRows('#pgrid',P.map(x=>({Project:x.t,Domain:x.d,Role:org[x.o],Summary:x.p,Users:x.u.join('; '),Delivered:x.h.join('; '),"My role":x.r.join('; ')}))));
 }
 </script>
